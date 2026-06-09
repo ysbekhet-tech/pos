@@ -1,0 +1,391 @@
+
+> pos@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.7 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.8:3000
+- Environments: .env
+✓ Ready in 1199ms
+
+ GET /api/auth/setup 200 in 1403ms (next.js: 1138ms, application-code: 265ms)
+ GET /api/auth/setup 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /api/auth/login 405 in 253ms (next.js: 241ms, application-code: 12ms)
+ GET /api/auth/setup 200 in 30ms (next.js: 11ms, application-code: 19ms)
+○ Compiling /login ...
+ GET /login 200 in 5.4s (next.js: 5.0s, application-code: 371ms)
+ POST /api/auth/login 200 in 585ms (next.js: 8ms, application-code: 578ms)
+ GET /dashboard 200 in 1110ms (next.js: 963ms, application-code: 147ms)
+ GET /api/reports?period=30 200 in 615ms (next.js: 352ms, application-code: 263ms)
+ GET /api/reports?period=1 200 in 609ms (next.js: 319ms, application-code: 289ms)
+ GET /api/reports?period=1 200 in 87ms (next.js: 22ms, application-code: 64ms)
+ GET /api/reports?period=30 200 in 97ms (next.js: 10ms, application-code: 88ms)
+ GET /api/reports?period=30 200 in 65ms (next.js: 4ms, application-code: 61ms)
+ GET /api/reports?period=30 200 in 72ms (next.js: 4ms, application-code: 68ms)
+ GET /api/reports?period=30 200 in 141ms (next.js: 4ms, application-code: 137ms)
+ GET /api/reports?period=30 200 in 60ms (next.js: 6ms, application-code: 54ms)
+ GET /api/reports?period=30 200 in 134ms (next.js: 4ms, application-code: 130ms)
+ GET /api/reports?period=30 200 in 49ms (next.js: 3ms, application-code: 45ms)
+ GET /api/reports?period=30 200 in 140ms (next.js: 3ms, application-code: 137ms)
+ GET /api/reports?period=30 200 in 57ms (next.js: 3ms, application-code: 54ms)
+ POST /api/auth/refresh 200 in 267ms (next.js: 257ms, application-code: 10ms)
+ GET /dashboard 200 in 85ms (next.js: 10ms, application-code: 75ms)
+ GET /api/reports?period=1 200 in 180ms (next.js: 7ms, application-code: 173ms)
+ GET /api/reports?period=30 200 in 198ms (next.js: 7ms, application-code: 192ms)
+ GET /api/reports?period=30 200 in 68ms (next.js: 14ms, application-code: 54ms)
+ GET /api/reports?period=1 200 in 72ms (next.js: 6ms, application-code: 66ms)
+ GET /api/reports?period=30 200 in 62ms (next.js: 3ms, application-code: 59ms)
+ GET /api/reports?period=30 200 in 44ms (next.js: 3ms, application-code: 41ms)
+ GET /pos 200 in 722ms (next.js: 673ms, application-code: 49ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+ GET /api/payment-methods 200 in 495ms (next.js: 337ms, application-code: 158ms)
+ GET /api/categories 200 in 506ms (next.js: 424ms, application-code: 83ms)
+ GET /api/pos?limit=100 200 in 501ms (next.js: 480ms, application-code: 21ms)
+ GET /api/payment-methods 200 in 21ms (next.js: 6ms, application-code: 15ms)
+ GET /api/categories 200 in 23ms (next.js: 13ms, application-code: 10ms)
+ GET /sales 200 in 558ms (next.js: 518ms, application-code: 40ms)
+ GET /api/sales?page=1&limit=20&search= 200 in 240ms (next.js: 218ms, application-code: 22ms)
+ GET /api/sales?page=1&limit=20&search= 200 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET /purchases 200 in 461ms (next.js: 423ms, application-code: 38ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 255ms (next.js: 238ms, application-code: 17ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 12ms (next.js: 5ms, application-code: 8ms)
+ GET /returns 200 in 464ms (next.js: 433ms, application-code: 31ms)
+ GET /api/returns?page=1&limit=20&search= 200 in 245ms (next.js: 229ms, application-code: 16ms)
+ GET /api/returns?page=1&limit=20&search= 200 in 20ms (next.js: 3ms, application-code: 16ms)
+ GET /api/reports?period=30 200 in 50ms (next.js: 3ms, application-code: 46ms)
+ GET /treasury 200 in 598ms (next.js: 565ms, application-code: 33ms)
+ GET /api/treasury/accounts 200 in 377ms (next.js: 291ms, application-code: 86ms)
+ GET /api/treasury/transactions?limit=10 200 in 383ms (next.js: 363ms, application-code: 20ms)
+ GET /api/treasury/accounts 200 in 31ms (next.js: 8ms, application-code: 23ms)
+ GET /api/treasury/transactions?limit=10 200 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET /cheques 200 in 535ms (next.js: 498ms, application-code: 37ms)
+ GET /api/cheques?page=1&limit=20 200 in 267ms (next.js: 250ms, application-code: 17ms)
+ GET /api/cheques?page=1&limit=20 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /expenses 200 in 506ms (next.js: 470ms, application-code: 36ms)
+ GET /api/treasury/accounts 200 in 36ms (next.js: 17ms, application-code: 19ms)
+ GET /api/treasury/accounts 200 in 19ms (next.js: 6ms, application-code: 14ms)
+ GET /api/expenses 200 in 260ms (next.js: 242ms, application-code: 18ms)
+ GET /api/expenses 200 in 12ms (next.js: 3ms, application-code: 9ms)
+ GET /cheques 200 in 39ms (next.js: 5ms, application-code: 34ms)
+ GET /api/cheques?page=1&limit=20 200 in 15ms (next.js: 4ms, application-code: 11ms)
+ GET /api/cheques?page=1&limit=20 200 in 16ms (next.js: 4ms, application-code: 12ms)
+ GET /payment-methods 200 in 533ms (next.js: 485ms, application-code: 48ms)
+ GET /api/payment-methods 200 in 35ms (next.js: 21ms, application-code: 14ms)
+ GET /api/payment-methods 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /branches 200 in 533ms (next.js: 490ms, application-code: 43ms)
+ GET /api/branches 200 in 267ms (next.js: 245ms, application-code: 22ms)
+ GET /api/branches 200 in 14ms (next.js: 3ms, application-code: 10ms)
+ GET /roles 200 in 514ms (next.js: 479ms, application-code: 35ms)
+ GET /api/roles 200 in 349ms (next.js: 269ms, application-code: 81ms)
+ GET /api/roles/permissions 200 in 345ms (next.js: 331ms, application-code: 13ms)
+ GET /api/roles 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /api/roles/permissions 200 in 20ms (next.js: 9ms, application-code: 11ms)
+ GET /users 200 in 523ms (next.js: 488ms, application-code: 35ms)
+ GET /api/roles 200 in 55ms (next.js: 19ms, application-code: 36ms)
+ GET /api/roles 200 in 28ms (next.js: 6ms, application-code: 22ms)
+ GET /api/employees 200 in 356ms (next.js: 282ms, application-code: 74ms)
+ GET /api/users?page=1&limit=20&search= 200 in 364ms (next.js: 339ms, application-code: 24ms)
+ GET /api/employees 200 in 21ms (next.js: 3ms, application-code: 17ms)
+ GET /api/users?page=1&limit=20&search= 200 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET /roles 200 in 32ms (next.js: 5ms, application-code: 27ms)
+ GET /api/roles/permissions 200 in 29ms (next.js: 16ms, application-code: 12ms)
+ GET /api/roles 200 in 37ms (next.js: 9ms, application-code: 29ms)
+ GET /api/roles/permissions 200 in 21ms (next.js: 5ms, application-code: 16ms)
+ GET /api/roles 200 in 26ms (next.js: 13ms, application-code: 14ms)
+ GET /reports 200 in 2.3s (next.js: 2.3s, application-code: 51ms)
+ GET /api/branches 200 in 46ms (next.js: 16ms, application-code: 30ms)
+ GET /api/branches 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /api/reports?period=30 200 in 113ms (next.js: 30ms, application-code: 83ms)
+ GET /api/reports?period=30 200 in 62ms (next.js: 5ms, application-code: 57ms)
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+ GET /audit-logs 200 in 518ms (next.js: 483ms, application-code: 35ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 286ms (next.js: 264ms, application-code: 22ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ GET /settings 200 in 621ms (next.js: 581ms, application-code: 41ms)
+ GET /api/settings 200 in 297ms (next.js: 272ms, application-code: 25ms)
+ GET /api/settings 200 in 14ms (next.js: 4ms, application-code: 10ms)
+ GET /dashboard 200 in 41ms (next.js: 7ms, application-code: 34ms)
+ GET /api/reports?period=1 200 in 89ms (next.js: 7ms, application-code: 83ms)
+ GET /api/reports?period=30 200 in 78ms (next.js: 6ms, application-code: 71ms)
+ GET /api/reports?period=1 200 in 93ms (next.js: 8ms, application-code: 85ms)
+ GET /api/reports?period=30 200 in 73ms (next.js: 6ms, application-code: 67ms)
+ GET /products 200 in 612ms (next.js: 568ms, application-code: 44ms)
+ GET /api/categories 200 in 33ms (next.js: 11ms, application-code: 21ms)
+ GET /api/categories 200 in 22ms (next.js: 7ms, application-code: 15ms)
+ GET /api/products?page=1&limit=20 200 in 285ms (next.js: 268ms, application-code: 17ms)
+ GET /api/products?page=1&limit=20 200 in 20ms (next.js: 5ms, application-code: 15ms)
+ POST /api/products 201 in 81ms (next.js: 7ms, application-code: 74ms)
+ GET /api/products?page=1&limit=20 200 in 16ms (next.js: 4ms, application-code: 13ms)
+ GET /purchases 200 in 42ms (next.js: 5ms, application-code: 37ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 26ms (next.js: 7ms, application-code: 19ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /suppliers 200 in 642ms (next.js: 598ms, application-code: 44ms)
+ GET /api/suppliers?page=1&limit=20&search= 200 in 269ms (next.js: 249ms, application-code: 19ms)
+ GET /api/suppliers?page=1&limit=20&search= 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /purchases 200 in 39ms (next.js: 4ms, application-code: 35ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 41ms (next.js: 15ms, application-code: 26ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 20ms (next.js: 6ms, application-code: 14ms)
+ GET /purchases/new 200 in 566ms (next.js: 532ms, application-code: 34ms)
+ GET /api/payment-methods?target=purchase 200 in 26ms (next.js: 8ms, application-code: 18ms)
+ GET /api/payment-methods?target=purchase 200 in 20ms (next.js: 5ms, application-code: 14ms)
+ GET /api/suppliers?search=%D8%B9%D9%84%D9%89&limit=10 200 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET /api/products/search?q=%D9%83%D8%A7%D9%86&limit=8 200 in 212ms (next.js: 182ms, application-code: 29ms)
+ POST /api/purchases 201 in 80ms (next.js: 5ms, application-code: 75ms)
+ GET /purchases 200 in 52ms (next.js: 6ms, application-code: 46ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 27ms (next.js: 5ms, application-code: 22ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 23ms (next.js: 6ms, application-code: 16ms)
+ GET /purchases/e8fa92c2-78ac-4dd2-bb3d-ab599132aa03 200 in 1433ms (next.js: 1378ms, application-code: 54ms)
+ GET /api/purchases/e8fa92c2-78ac-4dd2-bb3d-ab599132aa03 200 in 1114ms (next.js: 1089ms, application-code: 25ms)
+ GET /api/purchases/e8fa92c2-78ac-4dd2-bb3d-ab599132aa03 200 in 34ms (next.js: 14ms, application-code: 20ms)
+ GET /purchases 200 in 36ms (next.js: 4ms, application-code: 33ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 23ms (next.js: 5ms, application-code: 18ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 17ms (next.js: 4ms, application-code: 14ms)
+ GET /dashboard 200 in 31ms (next.js: 4ms, application-code: 27ms)
+ GET /api/reports?period=30 200 in 98ms (next.js: 23ms, application-code: 75ms)
+ GET /api/reports?period=1 200 in 103ms (next.js: 8ms, application-code: 95ms)
+ GET /api/reports?period=30 200 in 84ms (next.js: 5ms, application-code: 79ms)
+ GET /api/reports?period=1 200 in 85ms (next.js: 15ms, application-code: 69ms)
+ GET /pos 200 in 40ms (next.js: 6ms, application-code: 34ms)
+ GET /api/categories 200 in 29ms (next.js: 10ms, application-code: 19ms)
+ GET /api/payment-methods 200 in 59ms (next.js: 19ms, application-code: 41ms)
+ GET /api/pos?limit=100 200 in 67ms (next.js: 36ms, application-code: 31ms)
+ GET /api/categories 200 in 58ms (next.js: 18ms, application-code: 40ms)
+ GET /api/payment-methods 200 in 25ms (next.js: 7ms, application-code: 18ms)
+ GET /api/reports?period=30 200 in 51ms (next.js: 3ms, application-code: 48ms)
+ POST /api/pos 201 in 152ms (next.js: 3ms, application-code: 149ms)
+ GET /api/sales/c06755cc-8980-4ae0-95d8-c0852bfbe70b 200 in 1046ms (next.js: 1024ms, application-code: 22ms)
+ GET /api/sales/c06755cc-8980-4ae0-95d8-c0852bfbe70b 200 in 30ms (next.js: 14ms, application-code: 16ms)
+ GET /api/sales/c06755cc-8980-4ae0-95d8-c0852bfbe70b 200 in 32ms (next.js: 15ms, application-code: 17ms)
+ GET /api/employees 200 in 29ms (next.js: 4ms, application-code: 25ms)
+ GET /api/attendance/quick-checkin?employeeId=ab9d56a4-ecd8-4d25-becd-5d5faa210c42 200 in 189ms (next.js: 176ms, application-code: 12ms)
+ POST /api/attendance/quick-checkin 200 in 29ms (next.js: 3ms, application-code: 26ms)
+ GET /api/attendance/quick-checkin?employeeId=ab9d56a4-ecd8-4d25-becd-5d5faa210c42 200 in 28ms (next.js: 4ms, application-code: 24ms)
+ GET /customers 200 in 563ms (next.js: 514ms, application-code: 49ms)
+ GET /api/customers?page=1&limit=20&search= 200 in 319ms (next.js: 239ms, application-code: 80ms)
+ GET /api/customers?page=1&limit=20&search= 200 in 17ms (next.js: 5ms, application-code: 12ms)
+ GET /dashboard 200 in 36ms (next.js: 4ms, application-code: 31ms)
+ GET /api/reports?period=30 200 in 110ms (next.js: 21ms, application-code: 89ms)
+ GET /api/reports?period=1 200 in 119ms (next.js: 6ms, application-code: 113ms)
+ GET /api/reports?period=30 200 in 72ms (next.js: 4ms, application-code: 68ms)
+ GET /api/reports?period=1 200 in 71ms (next.js: 5ms, application-code: 66ms)
+ GET /employees 200 in 563ms (next.js: 524ms, application-code: 39ms)
+ GET /api/employees 200 in 47ms (next.js: 10ms, application-code: 37ms)
+ GET /api/branches 200 in 33ms (next.js: 7ms, application-code: 26ms)
+ GET /api/employees 200 in 30ms (next.js: 7ms, application-code: 23ms)
+ GET /api/branches 200 in 32ms (next.js: 17ms, application-code: 14ms)
+ GET /audit-logs 200 in 54ms (next.js: 5ms, application-code: 49ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 37ms (next.js: 11ms, application-code: 26ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 14ms (next.js: 3ms, application-code: 11ms)
+ GET /dashboard 200 in 35ms (next.js: 4ms, application-code: 32ms)
+ GET /api/reports?period=1 200 in 101ms (next.js: 7ms, application-code: 94ms)
+ GET /api/reports?period=30 200 in 100ms (next.js: 15ms, application-code: 85ms)
+ GET /api/reports?period=1 200 in 84ms (next.js: 5ms, application-code: 79ms)
+ GET /api/reports?period=30 200 in 86ms (next.js: 12ms, application-code: 74ms)
+ GET /pos 200 in 33ms (next.js: 4ms, application-code: 29ms)
+ GET /api/categories 200 in 33ms (next.js: 7ms, application-code: 25ms)
+ GET /api/payment-methods 200 in 39ms (next.js: 16ms, application-code: 22ms)
+ GET /api/pos?limit=100 200 in 46ms (next.js: 25ms, application-code: 21ms)
+ GET /api/payment-methods 200 in 42ms (next.js: 14ms, application-code: 28ms)
+ GET /api/categories 200 in 40ms (next.js: 21ms, application-code: 19ms)
+ GET /reports 200 in 33ms (next.js: 5ms, application-code: 28ms)
+ GET /api/branches 200 in 22ms (next.js: 6ms, application-code: 16ms)
+ GET /api/branches 200 in 22ms (next.js: 7ms, application-code: 14ms)
+ GET /api/reports?period=30 200 in 90ms (next.js: 10ms, application-code: 80ms)
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+ GET /api/reports?period=30 200 in 65ms (next.js: 4ms, application-code: 62ms)
+ GET /api/reports?period=7 200 in 49ms (next.js: 3ms, application-code: 46ms)
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[browser] The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+ GET /audit-logs 200 in 31ms (next.js: 5ms, application-code: 27ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 23ms (next.js: 6ms, application-code: 17ms)
+ GET /api/audit-logs?page=1&limit=30&search= 200 in 18ms (next.js: 6ms, application-code: 12ms)
+ GET /settings 200 in 34ms (next.js: 4ms, application-code: 29ms)
+ GET /api/settings 200 in 29ms (next.js: 6ms, application-code: 23ms)
+ GET /api/settings 200 in 14ms (next.js: 3ms, application-code: 11ms)
+ GET /users 200 in 34ms (next.js: 6ms, application-code: 28ms)
+ GET /api/users?page=1&limit=20&search= 200 in 64ms (next.js: 38ms, application-code: 26ms)
+ GET /api/roles 200 in 80ms (next.js: 49ms, application-code: 31ms)
+ GET /api/employees 200 in 30ms (next.js: 10ms, application-code: 20ms)
+ GET /api/users?page=1&limit=20&search= 200 in 26ms (next.js: 5ms, application-code: 20ms)
+ GET /api/roles 200 in 27ms (next.js: 4ms, application-code: 23ms)
+ GET /api/employees 200 in 24ms (next.js: 8ms, application-code: 16ms)
+ GET /branches 200 in 35ms (next.js: 7ms, application-code: 28ms)
+ GET /api/branches 200 in 17ms (next.js: 6ms, application-code: 11ms)
+ GET /api/branches 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /customers 200 in 42ms (next.js: 5ms, application-code: 38ms)
+ GET /api/customers?page=1&limit=20&search= 200 in 20ms (next.js: 8ms, application-code: 12ms)
+ GET /api/customers?page=1&limit=20&search= 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /suppliers 200 in 53ms (next.js: 7ms, application-code: 46ms)
+ GET /api/suppliers?page=1&limit=20&search= 200 in 44ms (next.js: 13ms, application-code: 30ms)
+ GET /api/suppliers?page=1&limit=20&search= 200 in 17ms (next.js: 5ms, application-code: 12ms)
+ GET /suppliers/03490367-c8e0-4734-b401-4d6ac301ba1b/statement 200 in 1394ms (next.js: 1333ms, application-code: 61ms)
+ GET /api/treasury/accounts 200 in 44ms (next.js: 16ms, application-code: 29ms)
+ GET /api/payment-methods 200 in 23ms (next.js: 5ms, application-code: 17ms)
+ GET /api/treasury/accounts 200 in 32ms (next.js: 6ms, application-code: 26ms)
+ GET /api/payment-methods 200 in 36ms (next.js: 16ms, application-code: 20ms)
+ GET /api/suppliers/03490367-c8e0-4734-b401-4d6ac301ba1b/statement 200 in 1275ms (next.js: 1249ms, application-code: 26ms)
+ GET /api/suppliers/03490367-c8e0-4734-b401-4d6ac301ba1b/statement 200 in 31ms (next.js: 13ms, application-code: 18ms)
+ GET /treasury 200 in 34ms (next.js: 5ms, application-code: 30ms)
+ GET /api/treasury/accounts 200 in 20ms (next.js: 5ms, application-code: 15ms)
+ GET /api/treasury/transactions?limit=10 200 in 28ms (next.js: 11ms, application-code: 17ms)
+ GET /api/treasury/accounts 200 in 31ms (next.js: 7ms, application-code: 24ms)
+ GET /api/treasury/transactions?limit=10 200 in 16ms (next.js: 4ms, application-code: 12ms)
+ GET /products 200 in 36ms (next.js: 6ms, application-code: 31ms)
+ GET /api/categories 200 in 32ms (next.js: 8ms, application-code: 24ms)
+ GET /api/products?page=1&limit=20 200 in 30ms (next.js: 5ms, application-code: 24ms)
+ GET /api/categories 200 in 20ms (next.js: 10ms, application-code: 10ms)
+ GET /api/products?page=1&limit=20 200 in 20ms (next.js: 6ms, application-code: 14ms)
+ PUT /api/products 200 in 22ms (next.js: 4ms, application-code: 18ms)
+ GET /api/products?page=1&limit=20 200 in 14ms (next.js: 2ms, application-code: 11ms)
+ GET /purchases 200 in 40ms (next.js: 4ms, application-code: 35ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 42ms (next.js: 10ms, application-code: 32ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 14ms (next.js: 3ms, application-code: 10ms)
+ GET /purchases/new 200 in 44ms (next.js: 4ms, application-code: 39ms)
+ GET /api/payment-methods?target=purchase 200 in 16ms (next.js: 4ms, application-code: 12ms)
+ GET /api/payment-methods?target=purchase 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ GET /api/suppliers?search=%D8%B9&limit=10 200 in 15ms (next.js: 3ms, application-code: 11ms)
+ GET /api/suppliers?search=%D8%B9%D9%84%D9%89&limit=10 200 in 12ms (next.js: 3ms, application-code: 9ms)
+ GET /api/products/search?q=%D9%83%D8%A7%D9%86&limit=8 200 in 21ms (next.js: 3ms, application-code: 18ms)
+ POST /api/purchases 201 in 50ms (next.js: 4ms, application-code: 46ms)
+ GET /purchases 200 in 27ms (next.js: 4ms, application-code: 23ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 20ms (next.js: 6ms, application-code: 14ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /products 200 in 33ms (next.js: 4ms, application-code: 29ms)
+ GET /api/categories 200 in 19ms (next.js: 5ms, application-code: 14ms)
+ GET /api/products?page=1&limit=20 200 in 35ms (next.js: 6ms, application-code: 29ms)
+ GET /api/categories 200 in 22ms (next.js: 3ms, application-code: 19ms)
+ GET /api/products?page=1&limit=20 200 in 34ms (next.js: 3ms, application-code: 31ms)
+ GET /api/reports?period=30 200 in 49ms (next.js: 4ms, application-code: 45ms)
+ GET /purchases 200 in 28ms (next.js: 5ms, application-code: 24ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 149ms (next.js: 7ms, application-code: 142ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /purchases/new 200 in 40ms (next.js: 4ms, application-code: 36ms)
+ GET /api/payment-methods?target=purchase 200 in 36ms (next.js: 6ms, application-code: 29ms)
+ GET /api/payment-methods?target=purchase 200 in 27ms (next.js: 6ms, application-code: 21ms)
+ GET /api/suppliers?search=%D8%B9%D9%84%D9%89&limit=10 200 in 20ms (next.js: 4ms, application-code: 15ms)
+ GET /api/products/search?q=%D9%83%D8%A7%D9%86&limit=8 200 in 27ms (next.js: 3ms, application-code: 24ms)
+ GET /api/products/search?q=%D9%83%D8%A7%D9%86%D8%B3&limit=8 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/products/search?q=%D9%83%D8%A7%D9%86%D8%B3%D9%88%D9%86&limit=8 200 in 19ms (next.js: 4ms, application-code: 16ms)
+ POST /api/purchases 201 in 57ms (next.js: 4ms, application-code: 53ms)
+ GET /purchases 200 in 36ms (next.js: 5ms, application-code: 30ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 24ms (next.js: 5ms, application-code: 19ms)
+ GET /api/purchases?page=1&limit=20&search= 200 in 20ms (next.js: 5ms, application-code: 15ms)
+ GET /api/reports?period=30 200 in 73ms (next.js: 4ms, application-code: 70ms)
+ GET /api/reports?period=30 200 in 181ms (next.js: 4ms, application-code: 177ms)
+^C^C

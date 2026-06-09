@@ -1,0 +1,21 @@
+{
+  "name": "نظام نقاط البيع وإدارة الموارد",
+  "short_name": "POS ERP",
+  "description": "نظام متكامل لإدارة نقاط البيع والمخزون والموارد البشرية",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e40af",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ]
+}

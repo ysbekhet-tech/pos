@@ -1,0 +1,1 @@
+ALTER TABLE "suppliers" ADD COLUMN IF NOT EXISTS "supplier_code" VARCHAR(50) UNIQUE;

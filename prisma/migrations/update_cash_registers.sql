@@ -1,0 +1,1 @@
+UPDATE cash_registers SET type = 'main' WHERE type = 'cashier' AND parent_register_id IS NULL;

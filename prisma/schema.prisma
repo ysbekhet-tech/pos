@@ -1,0 +1,964 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// جدول الشركات (كل عميل SaaS له شركة خاصة)
+model Company {
+  id                 String          @id @default(uuid())
+  name               String          @db.VarChar(255)
+  nameEn             String?         @db.VarChar(255)
+  logo               String?
+  phone              String?         @db.VarChar(20)
+  email              String?         @db.VarChar(255)
+  address            String?
+  taxNumber          String?         @db.VarChar(50)
+  commercialRegister String?         @db.VarChar(50)
+  isActive           Boolean         @default(true)
+  subscriptionPlan   String          @default("basic") @db.VarChar(50)
+  subscriptionExpiry DateTime?
+  maxBranches        Int             @default(1)
+  maxUsers           Int             @default(5)
+  maxProducts        Int             @default(1000)
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+  attendance         Attendance[]
+  auditLogs          AuditLog[]
+  branches           Branch[]
+  cashRegisters      CashRegister[]
+  categories         Category[]
+  customers          Customer[]
+  employees          Employee[]
+  expenses           Expense[]
+  inventory          Inventory[]
+  paymentMethods     PaymentMethod[]
+  payments           Payment[]
+  payroll            Payroll[]
+  products           Product[]
+  purchases          Purchase[]
+  returns            Return[]
+  roles              Role[]
+  salaryAdvances     SalaryAdvance[]
+  sales              Sale[]
+  shifts             Shift[]
+  suppliers          Supplier[]
+  users              User[]
+  inventoryBatches      InventoryBatch[]
+  financialAccounts     FinancialAccount[]
+  financialTransactions FinancialTransaction[]
+  cheques               Cheque[]
+  supplierLedgers       SupplierLedger[]
+  customerLedgers       CustomerLedger[]
+  cashRegisterMovements CashRegisterMovement[]
+  settings              CompanySettings?
+
+  @@map("companies")
+}
+
+/// جدول إعدادات الشركة المالية والتشغيلية
+model CompanySettings {
+  id                    String   @id @default(uuid())
+  companyId             String   @unique @map("company_id")
+
+  // إعدادات العملة
+  currencySymbol        String   @default("ج.م") @map("currency_symbol") @db.VarChar(10)
+  currencyCode          String   @default("EGP") @map("currency_code") @db.VarChar(5)
+  currencyPosition      String   @default("after") @map("currency_position") @db.VarChar(10)
+
+  // إعدادات الضريبة
+  defaultTaxRate        Decimal  @default(14) @map("default_tax_rate") @db.Decimal(5, 2)
+  taxIncludedInPrice    Boolean  @default(false) @map("tax_included_in_price")
+  taxLabel              String   @default("ضريبة القيمة المضافة") @map("tax_label") @db.VarChar(100)
+
+  // بوادئ أرقام الفواتير
+  salePreffix           String   @default("SL-") @map("sale_prefix") @db.VarChar(20)
+  purchasePrefix        String   @default("PO-") @map("purchase_prefix") @db.VarChar(20)
+  returnPrefix          String   @default("RET-") @map("return_prefix") @db.VarChar(20)
+
+  // إعدادات الطباعة الحرارية
+  receiptHeader         String?  @map("receipt_header") @db.VarChar(255)
+  receiptFooter         String?  @map("receipt_footer") @db.VarChar(255)
+  receiptShowTax        Boolean  @default(true) @map("receipt_show_tax")
+  receiptShowLogo       Boolean  @default(false) @map("receipt_show_logo")
+  receiptWidth          String   @default("80mm") @map("receipt_width") @db.VarChar(10)
+
+  // إعدادات المخزون
+  allowNegativeStock    Boolean  @default(false) @map("allow_negative_stock")
+  lowStockAlert         Boolean  @default(true) @map("low_stock_alert")
+
+  // إعدادات العملاء
+  enableLoyaltyPoints   Boolean  @default(false) @map("enable_loyalty_points")
+  pointsPerCurrency     Decimal  @default(1) @map("points_per_currency") @db.Decimal(5, 2)
+
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  company               Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@map("company_settings")
+}
+
+/// جدول الفروع
+model Branch {
+  id            String         @id @default(uuid())
+  companyId     String         @map("company_id")
+  name          String         @db.VarChar(255)
+  address       String?
+  phone         String?        @db.VarChar(20)
+  email         String?        @db.VarChar(255)
+  isMain        Boolean        @default(false) @map("is_main")
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  attendance    Attendance[]
+  company       Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  cashRegisters CashRegister[]
+  devices       Device[]
+  employees     Employee[]
+  expenses      Expense[]
+  inventory     Inventory[]
+  purchases     Purchase[]
+  returns       Return[]
+  sales         Sale[]
+  shifts        Shift[]
+  users         User[]
+  inventoryBatches  InventoryBatch[]
+  financialAccounts FinancialAccount[]
+
+  @@unique([companyId, name])
+  @@map("branches")
+}
+
+/// جدول الأجهزة (لنظام العمل بدون إنترنت)
+model Device {
+  id         String    @id @default(uuid())
+  branchId   String    @map("branch_id")
+  name       String    @db.VarChar(255)
+  deviceKey  String    @unique @db.VarChar(255)
+  lastSyncAt DateTime? @map("last_sync_at")
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  branch     Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  syncLogs   SyncLog[]
+
+  @@map("devices")
+}
+
+/// جدول الأدوار
+model Role {
+  id          String           @id @default(uuid())
+  companyId   String           @map("company_id")
+  name        String           @db.VarChar(100)
+  description String?
+  isSystem    Boolean          @default(false) @map("is_system")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  permissions RolePermission[]
+  company     Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  users       User[]
+
+  @@unique([companyId, name])
+  @@map("roles")
+}
+
+/// جدول الصلاحيات
+model Permission {
+  id          String           @id @default(uuid())
+  name        String           @unique @db.VarChar(100)
+  module      String           @db.VarChar(50)
+  action      String           @db.VarChar(50)
+  description String?
+  createdAt   DateTime         @default(now()) @map("created_at")
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+/// جدول ربط الأدوار بالصلاحيات
+model RolePermission {
+  id           String     @id @default(uuid())
+  roleId       String     @map("role_id")
+  permissionId String     @map("permission_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+/// جدول المستخدمين
+model User {
+  id              String         @id @default(uuid())
+  companyId       String         @map("company_id")
+  branchId        String?        @map("branch_id")
+  roleId          String         @map("role_id")
+  email           String?        @unique @db.VarChar(255)
+  passwordHash    String         @map("password_hash") @db.VarChar(255)
+  fullName        String         @map("full_name") @db.VarChar(255)
+  phone           String?        @db.VarChar(20)
+  avatar          String?
+  isActive        Boolean        @default(true)
+  lastLoginAt     DateTime?      @map("last_login_at")
+  emailVerifiedAt DateTime?      @map("email_verified_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  auditLogs       AuditLog[]
+  cashRegisters   CashRegister[]
+  employees       Employee?
+  expenses        Expense[]
+  purchases       Purchase[]
+  returns         Return[]
+  sales           Sale[]
+  shifts          Shift[]
+  cashRegisterMovements CashRegisterMovement[]
+  branch          Branch?        @relation(fields: [branchId], references: [id])
+  company         Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  role            Role           @relation(fields: [roleId], references: [id])
+
+  @@map("users")
+}
+
+/// جدول التصنيفات
+model Category {
+  id          String     @id @default(uuid())
+  companyId   String     @map("company_id")
+  parentId    String?    @map("parent_id")
+  name        String     @db.VarChar(255)
+  description String?
+  image       String?
+  sortOrder   Int        @default(0) @map("sort_order")
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  products    Product[]
+
+  @@map("categories")
+}
+
+/// جدول المنتجات
+model Product {
+  id               String           @id @default(uuid())
+  companyId        String           @map("company_id")
+  categoryId       String?          @map("category_id")
+  sku              String           @unique @db.VarChar(100)
+  name             String           @db.VarChar(255)
+  description      String?
+  barcode          String?          @unique @db.VarChar(100)
+  image            String?
+  unitType         String           @default("piece") @map("unit_type") @db.VarChar(50)
+  costPrice        Decimal          @default(0) @map("cost_price") @db.Decimal(15, 2)
+  sellingPrice     Decimal          @default(0) @map("selling_price") @db.Decimal(15, 2)
+  wholesalePrice   Decimal?         @map("wholesale_price") @db.Decimal(15, 2)
+  minPrice         Decimal?         @map("min_price") @db.Decimal(15, 2)
+  taxRate          Decimal          @default(15) @map("tax_rate") @db.Decimal(5, 2)
+  hasVariants      Boolean          @default(false) @map("has_variants")
+  isActive         Boolean          @default(true)
+  minStock         Int              @default(0) @map("min_stock")
+  maxStock         Int?             @map("max_stock")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+  inventory        Inventory[]
+  variants         ProductVariant[]
+  category         Category?        @relation(fields: [categoryId], references: [id])
+  company          Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  purchaseItems    PurchaseItem[]
+  returnItems      ReturnItem[]
+  saleItems        SaleItem[]
+  inventoryBatches InventoryBatch[]
+
+  @@map("products")
+}
+
+/// جدول متغيرات المنتج
+model ProductVariant {
+  id            String         @id @default(uuid())
+  productId     String         @map("product_id")
+  name          String         @db.VarChar(255)
+  sku           String         @unique @db.VarChar(100)
+  barcode       String?        @unique @db.VarChar(100)
+  costPrice     Decimal        @default(0) @map("cost_price") @db.Decimal(15, 2)
+  sellingPrice  Decimal        @default(0) @map("selling_price") @db.Decimal(15, 2)
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  inventory     Inventory[]
+  product       Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  purchaseItems PurchaseItem[]
+  returnItems   ReturnItem[]
+  saleItems     SaleItem[]
+
+  @@map("product_variants")
+}
+
+/// جدول المخزون
+model Inventory {
+  id           String                 @id @default(uuid())
+  companyId    String                 @map("company_id")
+  branchId     String                 @map("branch_id")
+  productId    String                 @map("product_id")
+  variantId    String?                @map("variant_id")
+  quantity     Int                    @default(0)
+  reservedQty  Int                    @default(0) @map("reserved_qty")
+  minStock     Int                    @default(0) @map("min_stock")
+  updatedAt    DateTime               @updatedAt @map("updated_at")
+  branch       Branch                 @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  company      Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  product      Product                @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant      ProductVariant?        @relation(fields: [variantId], references: [id])
+  transactions InventoryTransaction[]
+  batches      InventoryBatch[]
+
+  @@unique([branchId, productId, variantId])
+  @@map("inventory")
+}
+
+/// جدول حركات المخزون
+model InventoryTransaction {
+  id          String    @id @default(uuid())
+  inventoryId String    @map("inventory_id")
+  type        String    @db.VarChar(50)
+  quantity    Int
+  referenceId String?   @map("reference_id")
+  notes       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  inventory   Inventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+
+  @@map("inventory_transactions")
+}
+
+/// جدول طرق الدفع
+model PaymentMethod {
+  id        String    @id @default(uuid())
+  companyId String    @map("company_id")
+  name      String    @db.VarChar(100)
+  type      String    @db.VarChar(50)
+  target    String    @default("all") @db.VarChar(20)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  company   Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  payments  Payment[]
+
+  @@map("payment_methods")
+}
+
+/// جدول المبيعات
+model Sale {
+  id              String     @id @default(uuid())
+  companyId       String     @map("company_id")
+  branchId        String     @map("branch_id")
+  userId          String     @map("user_id")
+  shiftId         String?    @map("shift_id") // ده اللي يربط البيع بالشيفت
+  customerId      String?    @map("customer_id")
+  invoiceNumber   String     @unique @map("invoice_number") @db.VarChar(50)
+  type            String     @default("retail") @db.VarChar(50)
+  status          String     @default("completed") @db.VarChar(50)
+  subtotal        Decimal    @default(0) @db.Decimal(15, 2)
+  discountAmount  Decimal    @default(0) @map("discount_amount") @db.Decimal(15, 2)
+  discountType    String?    @map("discount_type") @db.VarChar(20)
+  taxAmount       Decimal    @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  totalAmount     Decimal    @default(0) @map("total_amount") @db.Decimal(15, 2)
+  paidAmount      Decimal    @default(0) @map("paid_amount") @db.Decimal(15, 2)
+  changeAmount    Decimal    @default(0) @map("change_amount") @db.Decimal(15, 2)
+  remainingAmount Decimal    @default(0) @map("remaining_amount") @db.Decimal(15, 2)
+  notes           String?
+  isOffline       Boolean    @default(false) @map("is_offline")
+  offlineId       String?    @unique @map("offline_id")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+  payments        Payment[]
+  items           SaleItem[]
+  branch          Branch     @relation(fields: [branchId], references: [id])
+  company         Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer        Customer?  @relation(fields: [customerId], references: [id])
+  user            User       @relation(fields: [userId], references: [id])
+  shift           Shift?     @relation(fields: [shiftId], references: [id])
+
+  @@map("sales")
+}
+
+/// جدول تفاصيل فاتورة البيع
+model SaleItem {
+  id             String          @id @default(uuid())
+  saleId         String          @map("sale_id")
+  productId      String          @map("product_id")
+  variantId      String?         @map("variant_id")
+  productName    String          @map("product_name") @db.VarChar(255)
+  quantity       Int
+  price          Decimal         @db.Decimal(15, 2)
+  costPrice      Decimal         @map("cost_price") @db.Decimal(15, 2)
+  discountAmount Decimal         @default(0) @map("discount_amount") @db.Decimal(15, 2)
+  taxRate        Decimal         @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  taxAmount      Decimal         @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  total          Decimal         @db.Decimal(15, 2)
+  createdAt      DateTime        @default(now()) @map("created_at")
+  product        Product         @relation(fields: [productId], references: [id])
+  sale           Sale            @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  variant        ProductVariant? @relation(fields: [variantId], references: [id])
+
+  @@map("sale_items")
+}
+
+/// جدول المشتريات
+model Purchase {
+  id              String         @id @default(uuid())
+  companyId       String         @map("company_id")
+  branchId        String         @map("branch_id")
+  userId          String         @map("user_id")
+  supplierId      String?        @map("supplier_id")
+  invoiceNumber   String         @map("invoice_number") @db.VarChar(50)
+  supplierInvoice String?        @map("supplier_invoice") @db.VarChar(50)
+  status          String         @default("pending") @db.VarChar(50)
+  subtotal        Decimal        @default(0) @db.Decimal(15, 2)
+  discountAmount  Decimal        @default(0) @map("discount_amount") @db.Decimal(15, 2)
+  taxAmount       Decimal        @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  totalAmount     Decimal        @default(0) @map("total_amount") @db.Decimal(15, 2)
+  paidAmount      Decimal        @default(0) @map("paid_amount") @db.Decimal(15, 2)
+  remainingAmount Decimal        @default(0) @map("remaining_amount") @db.Decimal(15, 2)
+  notes           String?
+  isOffline       Boolean        @default(false) @map("is_offline")
+  offlineId       String?        @unique @map("offline_id")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+  payments        Payment[]
+  items           PurchaseItem[]
+  branch          Branch         @relation(fields: [branchId], references: [id])
+  company         Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  supplier        Supplier?      @relation(fields: [supplierId], references: [id])
+  user            User           @relation(fields: [userId], references: [id])
+
+  @@map("purchases")
+}
+
+/// جدول تفاصيل فاتورة الشراء
+model PurchaseItem {
+  id             String          @id @default(uuid())
+  purchaseId     String          @map("purchase_id")
+  productId      String          @map("product_id")
+  variantId      String?         @map("variant_id")
+  productName    String          @map("product_name") @db.VarChar(255)
+  quantity       Int
+  price          Decimal         @db.Decimal(15, 2)
+  discountAmount Decimal         @default(0) @map("discount_amount") @db.Decimal(15, 2)
+  taxRate        Decimal         @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  taxAmount      Decimal         @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  total          Decimal         @db.Decimal(15, 2)
+  createdAt      DateTime        @default(now()) @map("created_at")
+  product        Product         @relation(fields: [productId], references: [id])
+  purchase       Purchase        @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  variant        ProductVariant? @relation(fields: [variantId], references: [id])
+  batch          InventoryBatch?
+
+  @@map("purchase_items")
+}
+
+/// جدول المرتجعات
+model Return {
+  id           String       @id @default(uuid())
+  companyId    String       @map("company_id")
+  branchId     String       @map("branch_id")
+  userId       String       @map("user_id")
+  type         String       @db.VarChar(20)
+  referenceId  String       @map("reference_id")
+  returnNumber String       @map("return_number") @db.VarChar(50)
+  customerId   String?      @map("customer_id")
+  supplierId   String?      @map("supplier_id")
+  subtotal     Decimal      @default(0) @db.Decimal(15, 2)
+  taxAmount    Decimal      @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  totalAmount  Decimal      @default(0) @map("total_amount") @db.Decimal(15, 2)
+  refundAmount Decimal      @default(0) @map("refund_amount") @db.Decimal(15, 2)
+  notes        String?
+  isOffline    Boolean      @default(false) @map("is_offline")
+  offlineId    String?      @unique @map("offline_id")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+  status       String       @default("pending") @db.VarChar(20)
+  items        ReturnItem[]
+  branch       Branch       @relation(fields: [branchId], references: [id])
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer     Customer?    @relation(fields: [customerId], references: [id])
+  supplier     Supplier?    @relation(fields: [supplierId], references: [id])
+  user         User         @relation(fields: [userId], references: [id])
+
+  @@map("returns")
+}
+
+/// جدول تفاصيل المرتجع
+model ReturnItem {
+  id          String          @id @default(uuid())
+  returnId    String          @map("return_id")
+  productId   String          @map("product_id")
+  variantId   String?         @map("variant_id")
+  productName String          @map("product_name") @db.VarChar(255)
+  quantity    Int
+  price       Decimal         @db.Decimal(15, 2)
+  total       Decimal         @db.Decimal(15, 2)
+  createdAt   DateTime        @default(now()) @map("created_at")
+  product     Product         @relation(fields: [productId], references: [id])
+  returnRef   Return          @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  variant     ProductVariant? @relation(fields: [variantId], references: [id])
+
+  @@map("return_items")
+}
+
+/// جدول المدفوعات
+model Payment {
+  id              String        @id @default(uuid())
+  companyId       String        @map("company_id")
+  paymentMethodId String        @map("payment_method_id")
+  saleId          String?       @map("sale_id")
+  purchaseId      String?       @map("purchase_id")
+  amount          Decimal       @db.Decimal(15, 2)
+  referenceNumber String?       @map("reference_number") @db.VarChar(100)
+  notes           String?
+  createdAt       DateTime      @default(now()) @map("created_at")
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  paymentMethod   PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  purchase        Purchase?     @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  sale            Sale?         @relation(fields: [saleId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+/// جدول العملاء
+model Customer {
+  id             String           @id @default(uuid())
+  companyId      String           @map("company_id")
+  name           String           @db.VarChar(255)
+  phone          String?          @db.VarChar(20)
+  email          String?          @db.VarChar(255)
+  address        String?
+  taxNumber      String?          @map("tax_number") @db.VarChar(50)
+  balance        Decimal          @default(0) @db.Decimal(15, 2)
+  totalPurchases Decimal          @default(0) @map("total_purchases") @db.Decimal(15, 2)
+  points         Int              @default(0)
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+  company        Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  returns        Return[]
+  sales          Sale[]
+  ledger         CustomerLedger[]
+
+  @@map("customers")
+}
+
+/// جدول الموردين
+model Supplier {
+  id             String           @id @default(uuid())
+  companyId      String           @map("company_id")
+  supplierCode   String?          @unique @map("supplier_code") @db.VarChar(50)
+  name           String           @db.VarChar(255)
+  phone          String?          @db.VarChar(20)
+  email          String?          @db.VarChar(255)
+  address        String?
+  taxNumber      String?          @map("tax_number") @db.VarChar(50)
+  balance        Decimal          @default(0) @db.Decimal(15, 2)
+  totalPurchases Decimal          @default(0) @map("total_purchases") @db.Decimal(15, 2)
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+  purchases      Purchase[]
+  returns        Return[]
+  company        Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  ledger         SupplierLedger[]
+
+  @@map("suppliers")
+}
+
+/// جدول الموظفين
+model Employee {
+  id                   String          @id @default(uuid())
+  companyId            String          @map("company_id")
+  branchId             String?         @map("branch_id")
+  userId               String?         @unique @map("user_id")
+  employeeNumber       String          @unique @map("employee_number") @db.VarChar(50)
+  fullName             String          @map("full_name") @db.VarChar(255)
+  phone                String?         @db.VarChar(20)
+  email                String?         @db.VarChar(255)
+  address              String?
+  position             String?         @db.VarChar(100)
+  department           String?         @db.VarChar(100)
+  hireDate             DateTime        @map("hire_date")
+  baseSalary           Decimal         @default(0) @map("base_salary") @db.Decimal(15, 2)
+  housingAllowance     Decimal         @default(0) @map("housing_allowance") @db.Decimal(15, 2)
+  transportAllowance   Decimal         @default(0) @map("transport_allowance") @db.Decimal(15, 2)
+  otherAllowances      Decimal         @default(0) @map("other_allowances") @db.Decimal(15, 2)
+  // ساعات العمل والتأخير
+  workStartTime        String          @default("08:00") @map("work_start_time") @db.VarChar(5)
+  workEndTime          String          @default("17:00") @map("work_end_time") @db.VarChar(5)
+  workHoursPerDay      Decimal         @default(8) @map("work_hours_per_day") @db.Decimal(4, 2)
+  lateDeductionPerHour Decimal         @default(0) @map("late_deduction_per_hour") @db.Decimal(15, 2)
+  isActive             Boolean         @default(true)
+  createdAt            DateTime        @default(now()) @map("created_at")
+  updatedAt            DateTime        @updatedAt @map("updated_at")
+  attendance           Attendance[]
+  branch               Branch?         @relation(fields: [branchId], references: [id])
+  company              Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user                 User?           @relation(fields: [userId], references: [id])
+  payroll              Payroll[]
+  advances             SalaryAdvance[]
+
+  @@map("employees")
+}
+
+/// جدول الحضور والانصراف
+model Attendance {
+  id              String    @id @default(uuid())
+  companyId       String    @map("company_id")
+  employeeId      String    @map("employee_id")
+  branchId        String?   @map("branch_id")
+  date            DateTime  @db.Date
+  checkIn         DateTime? @map("check_in")
+  checkOut        DateTime? @map("check_out")
+  status          String    @default("present") @db.VarChar(20)
+  notes           String?
+  // حسابات التأخير والأوفر تايم
+  lateMinutes     Int       @default(0) @map("late_minutes")
+  lateDeduction   Decimal   @default(0) @map("late_deduction") @db.Decimal(15, 2)
+  overtimeMinutes Int       @default(0) @map("overtime_minutes")
+  isOffline       Boolean   @default(false) @map("is_offline")
+  offlineId       String?   @unique @map("offline_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  branch          Branch?   @relation(fields: [branchId], references: [id])
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee        Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, date])
+  @@map("attendance")
+}
+
+/// جدول الرواتب
+model Payroll {
+  id                 String    @id @default(uuid())
+  companyId          String    @map("company_id")
+  employeeId         String    @map("employee_id")
+  month              Int
+  year               Int
+  baseSalary         Decimal   @default(0) @map("base_salary") @db.Decimal(15, 2)
+  housingAllowance   Decimal   @default(0) @map("housing_allowance") @db.Decimal(15, 2)
+  transportAllowance Decimal   @default(0) @map("transport_allowance") @db.Decimal(15, 2)
+  otherAllowances    Decimal   @default(0) @map("other_allowances") @db.Decimal(15, 2)
+  totalEarnings      Decimal   @default(0) @map("total_earnings") @db.Decimal(15, 2)
+  // الخصومات
+  absenceDeductions  Decimal   @default(0) @map("absence_deductions") @db.Decimal(15, 2)
+  lateDeductions     Decimal   @default(0) @map("late_deductions") @db.Decimal(15, 2)
+  advanceDeductions  Decimal   @default(0) @map("advance_deductions") @db.Decimal(15, 2)
+  deductions         Decimal   @default(0) @db.Decimal(15, 2)
+  totalDeductions    Decimal   @default(0) @map("total_deductions") @db.Decimal(15, 2)
+  netSalary          Decimal   @default(0) @map("net_salary") @db.Decimal(15, 2)
+  status             String    @default("pending") @db.VarChar(20)
+  paidAt             DateTime? @map("paid_at")
+  notes              String?
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  company            Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee           Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, month, year])
+  @@map("payroll")
+}
+
+/// جدول السلف والقروض
+model SalaryAdvance {
+  id               String    @id @default(uuid())
+  companyId        String    @map("company_id")
+  employeeId       String    @map("employee_id")
+  amount           Decimal   @db.Decimal(15, 2)
+  remainingAmount  Decimal   @map("remaining_amount") @db.Decimal(15, 2)
+  monthlyDeduction Decimal   @map("monthly_deduction") @db.Decimal(15, 2)
+  status           String    @default("pending") @db.VarChar(20)
+  requestDate      DateTime  @map("request_date")
+  approvedAt       DateTime? @map("approved_at")
+  approvedBy       String?   @map("approved_by")
+  notes            String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  company          Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  employee         Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("salary_advances")
+}
+
+/// جدول الورديات
+model Shift {
+  id              String    @id @default(uuid())
+  companyId       String    @map("company_id")
+  branchId        String    @map("branch_id")
+  userId          String    @map("user_id")
+  cashRegisterId  String?   @map("cash_register_id") // عشان نربط الشيفت بالخزنة المادية
+
+  startTime       DateTime  @map("start_time")
+  endTime         DateTime? @map("end_time")
+
+  startCash       Decimal   @default(0) @map("start_cash") @db.Decimal(15, 2) // الفلوس اللي سلمتها للكاشير
+  endCash         Decimal?  @map("end_cash") @db.Decimal(15, 2) // الفلوس اللي لقيتها في الآخر
+
+  // ده جزء مهم جداً: تلخيص المبيعات
+  salesSummary    Json?     @map("sales_summary") // هنا هنخزن { cash: 1000, visa: 500 }
+
+  expectedCash    Decimal?  @map("expected_cash") @db.Decimal(15, 2) // النظام حسبه كام
+  difference      Decimal?  @db.Decimal(15, 2) // الفرق (سرقة أو غلط)
+  status          String    @default("open") @db.VarChar(20)
+  notes           String?
+
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  branch          Branch    @relation(fields: [branchId], references: [id])
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user            User      @relation(fields: [userId], references: [id])
+  cashRegister    CashRegister? @relation(fields: [cashRegisterId], references: [id])
+  sales           Sale[] // عشان نجيب كل مبيعات الشيفت ده
+
+  @@map("shifts")
+}
+
+
+/// جدول الصناديق (خزينة رئيسية + خزائن الكاشيرين)
+model CashRegister {
+  id              String          @id @default(uuid())
+  companyId       String          @map("company_id")
+  branchId        String?         @map("branch_id")
+  userId          String?         @map("user_id") // الكاشير الحالي اللي ماسكها
+
+  name            String          @db.VarChar(255)
+  type            String          @default("cashier") @db.VarChar(20) // "main" = الخزينة الرئيسية | "cashier" = خزنة كاشير
+  parentRegisterId String?        @map("parent_register_id") // ربط بخزنة رئيسية
+  balance         Decimal         @default(0) @db.Decimal(15, 2) // الرصيد الحالي
+  isActive        Boolean         @default(true)
+
+  createdAt       DateTime        @default(now()) @map("created_at")
+  updatedAt       DateTime        @updatedAt @map("updated_at")
+
+  branch          Branch?         @relation(fields: [branchId], references: [id])
+  company         Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user            User?           @relation(fields: [userId], references: [id])
+  parentRegister  CashRegister?   @relation("RegisterHierarchy", fields: [parentRegisterId], references: [id])
+  childRegisters  CashRegister[]  @relation("RegisterHierarchy")
+  shifts          Shift[]         // عشان نشوف تاريخ الورديات بتاعة الخزنة دي
+  fromMovements   CashRegisterMovement[] @relation("FromMovement")
+  toMovements     CashRegisterMovement[] @relation("ToMovement")
+
+  @@map("cash_registers")
+}
+
+
+/// جدول حركات الخزينة (صرف، تحصيل، تحويل)
+model CashRegisterMovement {
+  id              String        @id @default(uuid())
+  companyId       String        @map("company_id")
+  fromRegisterId  String?       @map("from_register_id")
+  toRegisterId    String?       @map("to_register_id")
+  type            String        @db.VarChar(30) // disburse, collect, transfer, sale, expense, adjustment
+  amount          Decimal       @db.Decimal(15, 2)
+  balanceAfter    Decimal       @default(0) @map("balance_after") @db.Decimal(15, 2)
+  description     String?
+  referenceType   String?       @map("reference_type") @db.VarChar(30) // shift, sale, manual, expense
+  referenceId     String?       @map("reference_id")
+  createdBy       String        @map("created_by")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  fromRegister    CashRegister? @relation("FromMovement", fields: [fromRegisterId], references: [id])
+  toRegister      CashRegister? @relation("ToMovement", fields: [toRegisterId], references: [id])
+  creator         User          @relation(fields: [createdBy], references: [id])
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
+  @@index([companyId, fromRegisterId])
+  @@index([companyId, toRegisterId])
+  @@map("cash_register_movements")
+}
+
+/// جدول المصروفات
+model Expense {
+  id            String   @id @default(uuid())
+  companyId     String   @map("company_id")
+  branchId      String?  @map("branch_id")
+  userId        String?  @map("user_id")
+  amount        Decimal  @db.Decimal(15, 2)
+  description   String
+  expenseDate   DateTime @map("expense_date")
+  paymentMethod String   @map("payment_method") @db.VarChar(50)
+  receiptNumber String?  @map("receipt_number") @db.VarChar(50)
+  isOffline     Boolean  @default(false) @map("is_offline")
+  offlineId     String?  @unique @map("offline_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  branch        Branch?  @relation(fields: [branchId], references: [id])
+  company       Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user          User?    @relation(fields: [userId], references: [id])
+
+  @@map("expenses")
+}
+
+/// جدول سجل المراجعة
+model AuditLog {
+  id         String   @id @default(uuid())
+  companyId  String   @map("company_id")
+  userId     String?  @map("user_id")
+  action     String   @db.VarChar(50)
+  module     String   @db.VarChar(50)
+  entityId   String?  @map("entity_id")
+  entityType String?  @map("entity_type") @db.VarChar(50)
+  details    Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(45)
+  userAgent  String?  @map("user_agent")
+  isOffline  Boolean  @default(false) @map("is_offline")
+  offlineId  String?  @unique @map("offline_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([companyId, createdAt])
+  @@index([companyId, module])
+  @@index([companyId, userId])
+  @@map("audit_logs")
+}
+
+/// جدول سجل المزامنة
+model SyncLog {
+  id           String    @id @default(uuid())
+  deviceId     String    @map("device_id")
+  direction    String    @db.VarChar(10)
+  status       String    @db.VarChar(20)
+  recordsCount Int       @default(0) @map("records_count")
+  conflicts    Json?
+  errorDetails String?   @map("error_details")
+  startedAt    DateTime  @map("started_at")
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  device       Device    @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, startedAt])
+  @@map("sync_logs")
+}
+
+/// جدول دفعات المخزون (لتبني نظام FIFO)
+model InventoryBatch {
+  id             String        @id @default(uuid())
+  companyId      String        @map("company_id")
+  branchId       String        @map("branch_id")
+  inventoryId    String        @map("inventory_id")
+  productId      String        @map("product_id")
+  purchaseItemId String?       @unique @map("purchase_item_id")
+  quantity       Int
+  remainingQty   Int           @map("remaining_qty")
+  costPrice      Decimal       @map("cost_price") @db.Decimal(15, 2)
+  status         String        @default("active") @db.VarChar(20)
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  company        Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branch         Branch        @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  inventory      Inventory     @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  product        Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  purchaseItem   PurchaseItem? @relation(fields: [purchaseItemId], references: [id])
+
+  @@map("inventory_batches")
+}
+
+/// جدول الحسابات المالية (خزينة، بنك، محفظة)
+model FinancialAccount {
+  id            String                 @id @default(uuid())
+  companyId     String                 @map("company_id")
+  branchId      String?                @map("branch_id")
+  name          String                 @db.VarChar(255)
+  type          String                 @db.VarChar(50)
+  accountNumber String?                @map("account_number") @db.VarChar(100)
+  balance       Decimal                @default(0) @db.Decimal(15, 2)
+  isActive      Boolean                @default(true)
+  createdAt     DateTime               @default(now()) @map("created_at")
+  updatedAt     DateTime               @updatedAt @map("updated_at")
+  company       Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branch        Branch?                @relation(fields: [branchId], references: [id])
+  transactions  FinancialTransaction[]
+  cheques       Cheque[]               @relation("BankAccount")
+
+  @@map("financial_accounts")
+}
+
+/// جدول حركات الأموال (القيود المبسطة)
+model FinancialTransaction {
+  id              String           @id @default(uuid())
+  companyId       String           @map("company_id")
+  accountId       String           @map("account_id")
+  type            String           @db.VarChar(50)
+  amount          Decimal          @db.Decimal(15, 2)
+  referenceType   String           @map("reference_type") @db.VarChar(50)
+  referenceId     String?          @map("reference_id")
+  description     String?
+  transactionDate DateTime         @default(now()) @map("transaction_date")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  account         FinancialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("financial_transactions")
+}
+
+/// جدول الشيكات
+model Cheque {
+  id            String            @id @default(uuid())
+  companyId     String            @map("company_id")
+  accountId     String?           @map("account_id")
+  chequeNumber  String            @map("cheque_number") @db.VarChar(100)
+  bankName      String            @map("bank_name") @db.VarChar(255)
+  amount        Decimal           @db.Decimal(15, 2)
+  dueDate       DateTime          @map("due_date") @db.Date
+  type          String            @db.VarChar(50)
+  status        String            @default("pending") @db.VarChar(50)
+  referenceType String?           @map("reference_type") @db.VarChar(50)
+  referenceId   String?           @map("reference_id")
+  notes         String?
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+  company       Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  account       FinancialAccount? @relation("BankAccount", fields: [accountId], references: [id])
+
+  @@map("cheques")
+}
+
+/// جدول كشف حساب المورد
+model SupplierLedger {
+  id           String   @id @default(uuid())
+  companyId    String   @map("company_id")
+  supplierId   String   @map("supplier_id")
+  type         String   @db.VarChar(50)
+  amount       Decimal  @db.Decimal(15, 2)
+  balanceAfter Decimal  @map("balance_after") @db.Decimal(15, 2)
+  referenceId  String?  @map("reference_id")
+  description  String?
+  date         DateTime @default(now())
+  createdAt    DateTime @default(now()) @map("created_at")
+  company      Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  supplier     Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  @@map("supplier_ledger")
+}
+
+/// جدول كشف حساب العميل
+model CustomerLedger {
+  id           String   @id @default(uuid())
+  companyId    String   @map("company_id")
+  customerId   String   @map("customer_id")
+  type         String   @db.VarChar(50)
+  amount       Decimal  @db.Decimal(15, 2)
+  balanceAfter Decimal  @map("balance_after") @db.Decimal(15, 2)
+  referenceId  String?  @map("reference_id")
+  description  String?
+  date         DateTime @default(now())
+  createdAt    DateTime @default(now()) @map("created_at")
+  company      Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer     Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@map("customer_ledger")
+}

@@ -1,0 +1,42 @@
+-- حذف كل البيانات من قاعدة البيانات (بدون تغيير الـ Schema)
+-- الترتيب مهم عشان الـ Foreign Keys
+
+DELETE FROM cash_register_movements;
+DELETE FROM customer_ledger;
+DELETE FROM supplier_ledger;
+DELETE FROM cheques;
+DELETE FROM financial_transactions;
+DELETE FROM financial_accounts;
+DELETE FROM inventory_batches;
+DELETE FROM inventory_transactions;
+DELETE FROM inventory;
+DELETE FROM salary_advances;
+DELETE FROM payroll;
+DELETE FROM attendance;
+DELETE FROM sync_logs;
+DELETE FROM audit_logs;
+DELETE FROM expenses;
+DELETE FROM cash_registers;
+DELETE FROM shifts;
+DELETE FROM payments;
+DELETE FROM sale_items;
+DELETE FROM sales;
+DELETE FROM return_items;
+DELETE FROM returns;
+DELETE FROM purchase_items;
+DELETE FROM purchases;
+DELETE FROM products;
+DELETE FROM product_variants;
+DELETE FROM categories;
+DELETE FROM employees;
+DELETE FROM users;
+DELETE FROM role_permissions;
+DELETE FROM permissions;
+DELETE FROM roles;
+DELETE FROM devices;
+DELETE FROM payment_methods;
+DELETE FROM customers;
+DELETE FROM suppliers;
+DELETE FROM company_settings;
+DELETE FROM branches;
+DELETE FROM companies;
